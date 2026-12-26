@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Noxtez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --snow: #FFFAFA;
+      --surface: #FFFFFF;
+      --border: #E4E4E7;
+      --onyx: #18181B;
+      --muted: #52525B;
+      --subtle: #71717A;
+      --emerald-fg: #047857;
+      --emerald-bg: #ECFDF5;
+      --emerald-bd: #A7F3D0;
+      --amber-fg: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-bd: #FDE68A;
+      --red-fg: #B91C1C;
+      --red-bg: #FEF2F2;
+      --red-bd: #FECACA;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--snow);
+      color: var(--onyx);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Scroll progress hairline */
+    #scrollProgress {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #4F46E5, #0EA5E9, #10B981, #F59E0B, #EC4899);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Architectural hero grid */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+    }
+
+    /* Hero entrance choreography */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hero-anim {
+      opacity: 0;
+      animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-d1 { animation-delay: 0.05s; }
+    .hero-d2 { animation-delay: 0.13s; }
+    .hero-d3 { animation-delay: 0.22s; }
+    .hero-d4 { animation-delay: 0.31s; }
+    .hero-d5 { animation-delay: 0.40s; }
+
+    /* Right-to-left continuous trust marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marqueeRTL 26s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeRTL {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Gentle continuous card float */
+    @keyframes gentleFloat {
+      0% { transform: perspective(1000px) translateY(0px); }
+      50% { transform: perspective(1000px) translateY(-5px); }
+      100% { transform: perspective(1000px) translateY(0px); }
+    }
+    .live-float { animation: gentleFloat 5.6s ease-in-out infinite; }
+    .live-float-d1 { animation-delay: -1.5s; }
+    .live-float-d2 { animation-delay: -3s; }
+    .live-float-d3 { animation-delay: -4.2s; }
+
+    /* Scroll reveal */
+    [data-reveal] {
+      opacity: 0;
+      transform: perspective(900px) translateY(26px) rotateX(5deg);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--rd, 0ms);
+    }
+    [data-reveal].in {
+      opacity: 1;
+      transform: perspective(900px) translateY(0) rotateX(0deg);
+    }
+
+    /* Floating parallax 3D tokens */
+    .orb-token {
+      position: absolute;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 48px -18px rgba(24, 24, 27, 0.18), 0 3px 0 rgba(24, 24, 27, 0.04);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) perspective(700px) rotateX(14deg) rotateY(var(--oy, 20deg));
+      transition: transform 0.25s ease-out;
+      animation: floatY 5.5s ease-in-out infinite alternate;
+    }
+    @keyframes floatY {
+      from { margin-top: -10px; }
+      to { margin-top: 10px; }
+    }
+
+    /* Heavy Interactive 3D Stage */
+    .stage-3d {
+      position: relative;
+      height: 510px;
+      max-width: 980px;
+      margin: 0 auto;
+      perspective: 1450px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .stage-3d:active { cursor: grabbing; }
+    .world-3d {
+      position: absolute;
+      inset: 14px 12px 24px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--wx, 12deg)) rotateY(var(--wy, -6deg));
+      will-change: transform;
+    }
+    .stage-floor {
+      position: absolute;
+      inset: 2% 2%;
+      border-radius: 30px;
+      background:
+        linear-gradient(rgba(24, 24, 27, 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(24, 24, 27, 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(145deg, #FFFFFF 0%, #F4F4F5 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 48px 90px -30px rgba(24, 24, 27, 0.26), inset 0 1px 0 #FFFFFF;
+      transform: translateZ(-58px);
+    }
+
+    /* Spinning orbital ring */
+    .orbital-ring {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 440px; height: 440px;
+      margin-left: -220px; margin-top: -220px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(79, 70, 229, 0.24);
+      transform: translateZ(14px) rotateX(68deg) rotateZ(0deg);
+      animation: orbitSpin 24s linear infinite;
+      pointer-events: none;
+    }
+    .orbital-ring::before {
+      content: "";
+      position: absolute;
+      top: -5px; left: 50%;
+      width: 10px; height: 10px; margin-left: -5px;
+      border-radius: 9999px;
+      background: #4F46E5;
+      box-shadow: 0 0 14px rgba(79, 70, 229, 0.65);
+    }
+    @keyframes orbitSpin {
+      from { transform: translateZ(14px) rotateX(68deg) rotateZ(0deg); }
+      to { transform: translateZ(14px) rotateX(68deg) rotateZ(360deg); }
+    }
+
+    .wires-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      overflow: visible; transform: translateZ(10px); pointer-events: none;
+    }
+    .wires-svg line {
+      stroke: #047857; stroke-width: 2.3; stroke-dasharray: 6 6;
+      vector-effect: non-scaling-stroke; animation: dashFlow 1.05s linear infinite;
+      transition: stroke 0.25s ease;
+    }
+    .wires-svg line[data-state="warn"] { stroke: #B45309; }
+    .wires-svg line[data-state="bad"] { stroke: #B91C1C; }
+    .wires-svg circle.pulse-dot { fill: #047857; transition: fill 0.25s ease; }
+    .wires-svg circle.pulse-dot[data-state="warn"] { fill: #B45309; }
+    .wires-svg circle.pulse-dot[data-state="bad"] { fill: #B91C1C; }
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+
+    .node-3d {
+      position: absolute;
+      width: clamp(148px, 24%, 226px);
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px -14px rgba(24, 24, 27, 0.2), 0 2px 0 rgba(24, 24, 27, 0.08);
+      transform-style: preserve-3d;
+      transform: translateZ(var(--z, 42px));
+      transition: transform 0.3s ease;
+    }
+    .node-3d.n0 { left: 1%; top: 2%; --z: 36px; border-top: 3px solid #4F46E5; }
+    .node-3d.n1 { right: 1%; top: 2%; --z: 64px; border-top: 3px solid #0284C7; }
+    .node-3d.n2 { left: 1%; bottom: 2%; --z: 60px; border-top: 3px solid #047857; }
+    .node-3d.n3 { right: 1%; bottom: 2%; --z: 42px; border-top: 3px solid #D97706; }
+
+    .hub-3d {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: clamp(232px, 34%, 312px);
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #27272A 0%, #09090B 65%);
+      color: #FFFFFF;
+      border: 1px solid #3F3F46;
+      box-shadow: 0 42px 80px -20px rgba(9, 9, 11, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      transform: translate(-50%, -50%) translateZ(112px);
+      transform-style: preserve-3d;
+    }
+
+    .s-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 9999px;
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      border: 1px solid var(--emerald-bd); background: var(--emerald-bg); color: var(--emerald-fg);
+    }
+    .s-pill[data-state="warn"] { border-color: var(--amber-bd); background: var(--amber-bg); color: var(--amber-fg); }
+    .s-pill[data-state="bad"] { border-color: var(--red-bd); background: var(--red-bg); color: var(--red-fg); }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .tilt-card:hover { box-shadow: 0 28px 52px -24px rgba(24, 24, 27, 0.2); }
+    .pop-z-1 { transform: translateZ(18px); }
+    .pop-z-2 { transform: translateZ(34px); }
+    .pop-z-3 { transform: translateZ(48px); }
+
+    .faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.24s ease; }
+    .faq-item[data-open="true"] .faq-content { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.22s ease; }
+
+    @keyframes pingSlow {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(2.1); opacity: 0; }
+    }
+    .live-dot { position: relative; display: inline-flex; width: 8px; height: 8px; }
+    .live-dot::before {
+      content: ""; position: absolute; inset: 0; border-radius: 9999px;
+      background: #047857; animation: pingSlow 2.2s ease-out infinite;
+    }
+    .live-dot > span { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: #047857; }
+
+    @media (max-width: 768px) {
+      .stage-3d { height: 520px; }
+      .orb-token { display: none; }
+      .orbital-ring { width: 280px; height: 280px; margin-left: -140px; margin-top: -140px; }
+      .node-3d { padding: 10px 11px; width: 45%; }
+      .hub-3d { width: 82%; padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-anim, [data-reveal] { opacity: 1 !important; transform: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div id="scrollProgress"></div>
+
+  <!-- Custom Interlocking N Logo Mark -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="noxtez-mark" viewBox="0 0 100 100">
+      <path d="M16 18 L34 18 L66 56 L66 40 L48 18 L64 18 L84 42 L84 82 L66 82 L34 44 L34 60 L52 82 L36 82 L16 58 Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Minimal Header (Noxtez Only) -->
+  <header class="sticky top-0 z-40 bg-[#FFFAFA]/90 backdrop-blur-md border-b border-[#E4E4E7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#18181B] text-white grid place-items-center shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+          <svg class="w-5 h-5" viewBox="0 0 100 100"><use href="#noxtez-mark"/></svg>
+        </span>
+        <span class="font-bold text-base tracking-tight text-[#18181B]">Noxtez</span>
+      </a>
+
+      <a href="https://noxtez.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#18181B] text-white hover:bg-[#27272A] transition shadow-sm">
+        Visit noxtez.com
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Particle Constellation + 3D Reconciliation Desk -->
+    <section id="heroSection" class="relative overflow-hidden pt-12 sm:pt-16 pb-14 sm:pb-20">
+      <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+
+      <div data-depth="24" class="orb-token left-[4%] top-[86px] w-16 h-16 text-indigo-700 border-indigo-200 bg-indigo-50/90" style="--oy:22deg; animation-delay:-1s">PDF</div>
+      <div data-depth="40" class="orb-token left-[9%] top-[275px] w-14 h-14 text-amber-700 border-amber-200 bg-amber-50/90" style="--oy:28deg; animation-delay:-3s">LUT</div>
+      <div data-depth="18" class="orb-token left-[3%] top-[460px] w-16 h-11 text-rose-700 border-rose-200 bg-rose-50/90" style="--oy:18deg; animation-delay:-2.5s">RCM</div>
+      <div data-depth="28" class="orb-token right-[5%] top-[92px] w-16 h-16 text-emerald-700 border-emerald-200 bg-emerald-50/90" style="--oy:-22deg; animation-delay:-2s">₹ / $</div>
+      <div data-depth="36" class="orb-token right-[10%] top-[292px] w-14 h-14 text-sky-700 border-sky-200 bg-sky-50/90" style="--oy:-28deg; animation-delay:-4s">CSV</div>
+      <div data-depth="22" class="orb-token right-[4%] top-[470px] w-20 h-11 text-violet-700 border-violet-200 bg-violet-50/90" style="--oy:-18deg; animation-delay:-1.5s">SHA-256</div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <div class="hero-anim hero-d1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#E4E4E7] shadow-sm text-[11px] font-medium text-[#52525B]">
+          <span class="live-dot"><span></span></span>
+          <span>Non-custodial GST compliance · <strong class="text-[#18181B]">No bank passwords ever</strong></span>
+        </div>
+
+        <h1 class="hero-anim hero-d2 text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-[-0.04em] leading-[1.03] text-[#18181B]">
+          From messy export proofs to <span class="text-[#4F46E5]">CA-ready</span> packs.
+        </h1>
+
+        <p class="hero-anim hero-d3 text-base sm:text-lg text-[#52525B] max-w-2xl mx-auto leading-relaxed">
+          Noxtez sits <strong class="font-semibold text-[#18181B]">before</strong> Zoho Books, TallyPrime, and the GST Portal — replacing Excel juggling, WhatsApp PDF hunts, and manual Rule 32(2) formulas for founders, freelancers, teams, and CAs.
+        </p>
+
+        <div class="hero-anim hero-d4 flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="https://noxtez.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-[#18181B] text-white hover:bg-[#27272A] shadow-lg transition">
+            Visit noxtez.com
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a href="#pricing" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white text-[#18181B] border border-[#E4E4E7] hover:bg-[#F4F4F5] transition">
+            View planned plans
+          </a>
+        </div>
+      </div>
+
+      <!-- Heavy Interactive 3D Reconciliation Desk -->
+      <div class="hero-anim hero-d5 relative z-10 max-w-6xl mx-auto px-4 sm:px-6 mt-12">
+        <div id="stage3d" class="stage-3d" aria-label="Interactive 3D 4-way matching scene">
+          <div id="world3d" class="world-3d">
+            <div class="stage-floor"></div>
+            <div class="orbital-ring"></div>
+
+            <svg class="wires-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <path id="p0" d="M 16 16 L 50 50" />
+                <path id="p1" d="M 84 16 L 50 50" />
+                <path id="p2" d="M 16 84 L 50 50" />
+                <path id="p3" d="M 84 84 L 50 50" />
+              </defs>
+              <line id="wire0" x1="16" y1="16" x2="50" y2="50" data-state="ok" />
+              <line id="wire1" x1="84" y1="16" x2="50" y2="50" data-state="ok" />
+              <line id="wire2" x1="16" y1="84" x2="50" y2="50" data-state="ok" />
+              <line id="wire3" x1="84" y1="84" x2="50" y2="50" data-state="ok" />
+              <circle id="dot0" class="pulse-dot" r="1.45" data-state="ok"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
+              <circle id="dot1" class="pulse-dot" r="1.45" data-state="ok"><animateMotion dur="2.3s" begin="0.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+              <circle id="dot2" class="pulse-dot" r="1.45" data-state="ok"><animateMotion dur="2.1s" begin="0.8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+              <circle id="dot3" class="pulse-dot" r="1.45" data-state="ok"><animateMotion dur="2.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+            </svg>
+
+            <div class="node-3d n0">
+              <div class="mono text-[10px] uppercase tracking-wider text-indigo-600 font-semibold">1 · Export Invoice</div>
+              <div id="nt0" class="font-bold text-sm sm:text-base text-[#18181B] mt-0.5">NX/26-27/004</div>
+              <div id="nv0" class="mono text-xs text-[#52525B] tabular mt-0.5">USD 5,000.00</div>
+              <span id="ns0" class="s-pill mt-2" data-state="ok">Matched</span>
+            </div>
+            <div class="node-3d n1">
+              <div class="mono text-[10px] uppercase tracking-wider text-sky-600 font-semibold">2 · Payout Rail</div>
+              <div id="nt1" class="font-bold text-sm sm:text-base text-[#18181B] mt-0.5">Stripe</div>
+              <div id="nv1" class="mono text-xs text-[#52525B] tabular mt-0.5">USD 5,000.00</div>
+              <span id="ns1" class="s-pill mt-2" data-state="ok">Matched</span>
+            </div>
+            <div class="node-3d n2">
+              <div class="mono text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">3 · Bank Credit</div>
+              <div id="nt2" class="font-bold text-sm sm:text-base text-[#18181B] mt-0.5">ICICI AD-I</div>
+              <div id="nv2" class="mono text-xs text-[#52525B] tabular mt-0.5">₹4,08,420.00</div>
+              <span id="ns2" class="s-pill mt-2" data-state="ok">Matched</span>
+            </div>
+            <div class="node-3d n3">
+              <div class="mono text-[10px] uppercase tracking-wider text-amber-700 font-semibold">4 · Realization</div>
+              <div id="nt3" class="font-bold text-sm sm:text-base text-[#18181B] mt-0.5">e-FIRA Linked</div>
+              <div id="nv3" class="mono text-xs text-[#52525B] tabular mt-0.5">FIRA-2026-88412</div>
+              <span id="ns3" class="s-pill mt-2" data-state="ok">Matched</span>
+            </div>
+
+            <div class="hub-3d">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-md bg-white text-[#18181B] grid place-items-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 100 100"><use href="#noxtez-mark"/></svg>
+                  </span>
+                  <div>
+                    <div class="mono text-[9px] uppercase tracking-wider text-zinc-400">Proof Engine</div>
+                    <div class="font-bold text-sm text-white leading-tight">4-Way Match</div>
+                  </div>
+                </div>
+                <span class="mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-200 border border-white/15">Exact paise</span>
+              </div>
+              <ul class="mt-3 space-y-1.5 text-xs">
+                <li class="flex items-center justify-between"><span class="text-zinc-300">Invoice</span><span id="hr0" class="mono text-[#6EE7B7]">Matched</span></li>
+                <li class="flex items-center justify-between"><span class="text-zinc-300">Payout</span><span id="hr1" class="mono text-[#6EE7B7]">Matched</span></li>
+                <li class="flex items-center justify-between"><span class="text-zinc-300">Bank credit</span><span id="hr2" class="mono text-[#6EE7B7]">Matched</span></li>
+                <li class="flex items-center justify-between"><span class="text-zinc-300">e-FIRA proof</span><span id="hr3" class="mono text-[#6EE7B7]">Matched</span></li>
+              </ul>
+              <div id="hubVerdict" class="mt-3.5 py-2 px-3 rounded-lg bg-white text-[#18181B] text-xs font-semibold text-center">
+                Ready for CA review pack
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-case="0" aria-pressed="true" class="case-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#18181B] text-white border border-[#18181B] transition">All matched</button>
+          <button type="button" data-case="1" aria-pressed="false" class="case-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-[#52525B] border border-[#E4E4E7] hover:text-[#18181B] transition">e-FIRA missing</button>
+          <button type="button" data-case="2" aria-pressed="false" class="case-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-[#52525B] border border-[#E4E4E7] hover:text-[#18181B] transition">Short payment</button>
+        </div>
+        <p class="mt-2.5 text-center text-xs text-[#71717A]">Drag across the 3D desk to rotate it. Showing synthetic staging examples.</p>
+      </div>
+    </section>
+
+    <!-- Moving Right-to-Left Trust Marquee (Highlighting NO BANK PASSWORDS EVER) -->
+    <section class="border-y border-[#E4E4E7] bg-white py-4">
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#18181B] text-white text-xs font-bold shadow-sm border border-[#18181B] whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#6EE7B7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            NO BANK PASSWORDS EVER
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold whitespace-nowrap">✓ Never holds or moves funds</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold whitespace-nowrap">✓ Exact integer-paise math</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold whitespace-nowrap">✓ SHA-256 source integrity</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold whitespace-nowrap">✓ Expiry revokes viewer only</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-xs font-semibold whitespace-nowrap">✓ Core features on every plan</span>
+          <!-- Duplicate set for seamless loop -->
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#18181B] text-white text-xs font-bold shadow-sm border border-[#18181B] whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#6EE7B7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            NO BANK PASSWORDS EVER
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold whitespace-nowrap">✓ Never holds or moves funds</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold whitespace-nowrap">✓ Exact integer-paise math</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold whitespace-nowrap">✓ SHA-256 source integrity</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold whitespace-nowrap">✓ Expiry revokes viewer only</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-xs font-semibold whitespace-nowrap">✓ Core features on every plan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Metrics Strip (Clearly Marked as Catalogues) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18">
+      <div data-reveal id="statsRow" class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div class="live-float bg-indigo-50 border border-indigo-200 rounded-2xl p-5 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-extrabold text-indigo-700 tabular"><span data-count="16">0</span></div>
+          <div class="text-xs text-indigo-950 font-semibold mt-1">Rail catalogues</div>
+          <div class="text-[10px] text-indigo-800/70 mt-0.5">Format specs (not live APIs)</div>
+        </div>
+        <div class="live-float live-float-d1 bg-sky-50 border border-sky-200 rounded-2xl p-5 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-extrabold text-sky-700 tabular"><span data-count="12">0</span></div>
+          <div class="text-xs text-sky-950 font-semibold mt-1">Bank catalogues</div>
+          <div class="text-[10px] text-sky-800/70 mt-0.5">Validation in progress</div>
+        </div>
+        <div class="live-float live-float-d2 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700 tabular"><span data-count="100">0</span></div>
+          <div class="text-xs text-emerald-950 font-semibold mt-1">Unit tests passing</div>
+          <div class="text-[10px] text-emerald-800/70 mt-0.5">In staging build</div>
+        </div>
+        <div class="live-float live-float-d3 bg-amber-50 border border-amber-200 rounded-2xl p-5 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-extrabold text-amber-700 tabular"><span data-count="39">0</span></div>
+          <div class="text-xs text-amber-950 font-semibold mt-1">DB migrations tested</div>
+          <div class="text-[10px] text-amber-800/70 mt-0.5">In staging build</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Close Flow -->
+    <section id="how" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div data-reveal class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <div class="mono text-xs uppercase tracking-widest text-[#71717A]">Month-End Close Flow</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181B]">Close export months in three calm steps.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article data-reveal style="--rd:0ms" class="tilt-card live-float bg-indigo-50/75 border border-indigo-200 rounded-2xl p-7 space-y-4">
+          <div class="pop-z-2 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-indigo-600 text-white font-bold mono text-sm shadow">01</div>
+          <h3 class="pop-z-1 text-xl font-bold text-indigo-950">Bring files into one queue</h3>
+          <p class="text-sm text-indigo-950/75 leading-relaxed">Upload CSVs, bank statements, e-FIRA PDFs, and SaaS invoices. Duplicates are flagged with SHA-256 — never silently deleted.</p>
+        </article>
+        <article data-reveal style="--rd:90ms" class="tilt-card live-float live-float-d1 bg-emerald-50/75 border border-emerald-200 rounded-2xl p-7 space-y-4">
+          <div class="pop-z-2 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-600 text-white font-bold mono text-sm shadow">02</div>
+          <h3 class="pop-z-1 text-xl font-bold text-emerald-950">Review side by side</h3>
+          <p class="text-sm text-emerald-950/75 leading-relaxed">Compare extracted labels directly against the original source PDF. Link invoice → payout → bank credit → e-FIRA with exact Rule 32(2) math.</p>
+        </article>
+        <article data-reveal style="--rd:180ms" class="tilt-card live-float live-float-d2 bg-amber-50/75 border border-amber-200 rounded-2xl p-7 space-y-4">
+          <div class="pop-z-2 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-500 text-white font-bold mono text-sm shadow">03</div>
+          <h3 class="pop-z-1 text-xl font-bold text-amber-950">Send one frozen CA pack</h3>
+          <p class="text-sm text-amber-950/75 leading-relaxed">Export CSV, JSON, PDF working paper, and hashes — or share a 7/14/30-day read-only CA link you can revoke anytime.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Colorful Interactive Proof Engine Cards -->
+    <section id="spotlight" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div data-reveal class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <div class="mono text-xs uppercase tracking-widest text-[#71717A]">Proof Engine</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181B]">See what is proven — and what is missing.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div data-reveal class="tilt-card bg-sky-50/70 border border-sky-200 rounded-2xl p-6 flex flex-col gap-5">
+          <div class="bg-white border border-sky-200 rounded-xl p-5 min-h-[220px] flex flex-col justify-center" style="transform-style:preserve-3d">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="pop-z-1 bg-[#FFFAFA] border border-[#E4E4E7] rounded-lg p-3.5 space-y-2">
+                <div class="flex items-center justify-between"><span class="mono text-[10px] text-[#71717A]">ORIGINAL PDF</span><span class="s-pill" data-state="ok">SHA-256</span></div>
+                <div class="h-2 bg-sky-100 rounded w-3/4"></div>
+                <div class="h-2 bg-zinc-100 rounded w-full"></div>
+                <div class="h-2 bg-sky-100 rounded w-5/6"></div>
+              </div>
+              <div class="pop-z-3 bg-white border border-sky-300 rounded-lg p-3.5 shadow-md space-y-2">
+                <div class="mono text-[10px] text-sky-700">EXTRACTED</div>
+                <div class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 rounded px-2 py-1 mono font-medium">NX/26-27/004</div>
+                <div class="text-[11px] bg-sky-50 text-sky-900 rounded px-2 py-1 mono">USD 5,000.00</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-sky-950">Side-by-side PDF &amp; OCR review</h3>
+            <p class="text-sm text-sky-950/75 mt-1">Display-only extraction with source-line pointers. No silent auto-posting.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="--rd:80ms" class="tilt-card bg-violet-50/70 border border-violet-200 rounded-2xl p-6 flex flex-col gap-5">
+          <div class="bg-white border border-violet-200 rounded-xl p-5 min-h-[220px] flex flex-col justify-center gap-2.5">
+            <div class="mono text-[10px] uppercase tracking-wider text-violet-700">IGST Act Sec. 14</div>
+            <div class="border border-[#E4E4E7] rounded-lg px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <span><strong class="text-[#18181B]">OpenAI LLC</strong> <span class="mono text-[#71717A] ml-1">₹8,400</span></span>
+              <span class="flex gap-1.5"><span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 mono text-[10px]">OIDAR</span><span class="s-pill" data-state="ok">RCM 18%</span></span>
+            </div>
+            <div class="border border-[#E4E4E7] rounded-lg px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <span><strong class="text-[#18181B]">AWS India</strong> <span class="mono text-[#71717A] ml-1">₹18,500</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 mono text-[10px]">Fwd Charge</span>
+            </div>
+            <div class="border border-amber-300 bg-amber-50 rounded-lg px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <span><strong class="text-[#18181B]">Vercel Inc.</strong> <span class="mono text-[#71717A] ml-1">₹4,200</span></span>
+              <span class="s-pill" data-state="warn">Needs review</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-violet-950">OIDAR &amp; RCM kept separate</h3>
+            <p class="text-sm text-violet-950/75 mt-1">Service type and tax mechanism tracked separately. Invoice GSTIN always overrides defaults.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="--rd:120ms" class="tilt-card bg-emerald-50/70 border border-emerald-200 rounded-2xl p-6 flex flex-col gap-5">
+          <div class="bg-white border border-emerald-200 rounded-xl p-5 min-h-[220px] flex flex-col justify-center gap-2.5">
+            <div class="flex items-center justify-between"><span class="mono text-[10px] uppercase text-emerald-700">Rule 32(2)(b) slab preview</span><span class="mono text-[10px] text-[#71717A]">Exact paise</span></div>
+            <div class="border border-[#E4E4E7] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <label for="fxSlider" class="text-xs font-medium text-[#52525B] whitespace-nowrap">INR credit</label>
+              <input id="fxSlider" type="range" min="100000" max="2500000" step="50000" value="400000" class="w-full accent-emerald-600" />
+              <span id="fxInrVal" class="mono text-xs font-semibold text-[#18181B] tabular whitespace-nowrap">₹4,00,000</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3"><div class="mono text-[10px] text-emerald-700">Taxable value</div><div id="fxTaxableVal" class="text-base font-bold text-emerald-950 tabular mt-0.5">₹2,500.00</div></div>
+              <div class="bg-[#18181B] text-white rounded-lg p-3"><div class="mono text-[10px] text-zinc-400">18% GST</div><div id="fxGstVal" class="text-base font-bold tabular mt-0.5">₹450.00</div></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-emerald-950">Exact Rule 32(2) math</h3>
+            <p class="text-sm text-emerald-950/75 mt-1">Integer-paise BigInt arithmetic with provider-level Spread vs. Slab elections.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="--rd:180ms" class="tilt-card bg-rose-50/70 border border-rose-200 rounded-2xl p-6 flex flex-col gap-5">
+          <div class="bg-white border border-rose-200 rounded-xl p-5 min-h-[220px] flex flex-col justify-center gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[10px] uppercase text-rose-700">Read-only CA link</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-expiry="7" class="exp-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-[#18181B] text-white">7d</button>
+                <button type="button" data-expiry="14" class="exp-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-white border border-[#E4E4E7] text-[#52525B]">14d</button>
+                <button type="button" data-expiry="30" class="exp-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-white border border-[#E4E4E7] text-[#52525B]">30d</button>
+              </div>
+            </div>
+            <div class="border border-[#E4E4E7] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span class="mono text-xs text-[#18181B] truncate">noxtez.com/ca/8f3k-92a1</span>
+              <span id="caLinkStatus" class="s-pill shrink-0" data-state="ok">Active · 7 days</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <button id="toggleRevoke" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 transition">Revoke access</button>
+              <span class="text-[11px] text-[#71717A]">Workspace files stay untouched</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-rose-950">7 / 14 / 30-day revocable CA links</h3>
+            <p class="text-sm text-rose-950/75 mt-1">Included on every plan — share frozen reports &amp; proof metadata without deleting workspace files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colorful Feature Grid -->
+    <section id="features" class="bg-white border-y border-[#E4E4E7] py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181B]">Everything before the GST Portal.</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="all" aria-pressed="true" class="feat-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#18181B] text-white border border-[#18181B]">All (12)</button>
+            <button type="button" data-filter="Drop" aria-pressed="false" class="feat-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">Drop</button>
+            <button type="button" data-filter="Match" aria-pressed="false" class="feat-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Match</button>
+            <button type="button" data-filter="Send" aria-pressed="false" class="feat-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Send</button>
+          </div>
+        </div>
+
+        <ul id="featGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <li data-cat="Drop" data-reveal class="tilt-card bg-indigo-50/70 border border-indigo-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-indigo-700 font-semibold">Drop</span><h3 class="font-semibold text-sm text-indigo-950 mt-1">16 rail &amp; 12 bank catalogues</h3><p class="text-xs text-indigo-950/75 mt-1">Format catalogues (Stripe, Wise, Skydo, HDFC, ICICI, Axis &amp; more) — not live bank connections.</p></li>
+          <li data-cat="Drop" data-reveal class="tilt-card bg-sky-50/70 border border-sky-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-sky-700 font-semibold">Drop</span><h3 class="font-semibold text-sm text-sky-950 mt-1">Duplicate detection</h3><p class="text-xs text-sky-950/75 mt-1">SHA-256 flags duplicates for review — never silent deletion.</p></li>
+          <li data-cat="Drop" data-reveal class="tilt-card bg-violet-50/70 border border-violet-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-violet-700 font-semibold">Drop</span><h3 class="font-semibold text-sm text-violet-950 mt-1">PDF, OCR &amp; autofill</h3><p class="text-xs text-violet-950/75 mt-1">Display-only extraction included on every plan; edit any field before approval.</p></li>
+          <li data-cat="Drop" data-reveal class="tilt-card bg-cyan-50/70 border border-cyan-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-cyan-700 font-semibold">Drop</span><h3 class="font-semibold text-sm text-cyan-950 mt-1">Mapped CSV imports</h3><p class="text-xs text-cyan-950/75 mt-1">Bank statements &amp; payout sheets in one consistent review queue.</p></li>
+          <li data-cat="Match" data-reveal class="tilt-card bg-emerald-50/70 border border-emerald-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-emerald-700 font-semibold">Match</span><h3 class="font-semibold text-sm text-emerald-950 mt-1">4-way reconciliation</h3><p class="text-xs text-emerald-950/75 mt-1">Invoice, payout, bank credit &amp; e-FIRA linked cleanly.</p></li>
+          <li data-cat="Match" data-reveal class="tilt-card bg-teal-50/70 border border-teal-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-teal-700 font-semibold">Match</span><h3 class="font-semibold text-sm text-teal-950 mt-1">LUT &amp; GST registration</h3><p class="text-xs text-teal-950/75 mt-1">FY validity, ARNs, expiry alerts &amp; WOPAY vs. WPAY.</p></li>
+          <li data-cat="Match" data-reveal class="tilt-card bg-lime-50/80 border border-lime-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-lime-700 font-semibold">Match</span><h3 class="font-semibold text-sm text-lime-950 mt-1">Rule 32(2) FX checker</h3><p class="text-xs text-lime-950/75 mt-1">Exact integer-paise Spread vs. Slab elections.</p></li>
+          <li data-cat="Match" data-reveal class="tilt-card bg-fuchsia-50/70 border border-fuchsia-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-fuchsia-700 font-semibold">Match</span><h3 class="font-semibold text-sm text-fuchsia-950 mt-1">SaaS RCM &amp; ITC review</h3><p class="text-xs text-fuchsia-950/75 mt-1">OIDAR service type kept separate from 18% RCM IGST.</p></li>
+          <li data-cat="Match" data-reveal class="tilt-card bg-rose-50/70 border border-rose-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-rose-700 font-semibold">Match</span><h3 class="font-semibold text-sm text-rose-950 mt-1">Maker/Checker &amp; Solo</h3><p class="text-xs text-rose-950/75 mt-1">Solo self-review on Solo; Maker–Checker approvals on Growth &amp; CA Firm.</p></li>
+          <li data-cat="Send" data-reveal class="tilt-card bg-amber-50/75 border border-amber-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-amber-700 font-semibold">Send</span><h3 class="font-semibold text-sm text-amber-950 mt-1">CA pack ZIP, CSV &amp; JSON</h3><p class="text-xs text-amber-950/75 mt-1">Frozen snapshot with manifest hashes for Tally / Zoho.</p></li>
+          <li data-cat="Send" data-reveal class="tilt-card bg-orange-50/75 border border-orange-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-orange-700 font-semibold">Send</span><h3 class="font-semibold text-sm text-orange-950 mt-1">7 / 14 / 30-day CA links</h3><p class="text-xs text-orange-950/75 mt-1">Included on all plans; expiry never deletes workspace files.</p></li>
+          <li data-cat="Send" data-reveal class="tilt-card bg-yellow-50/80 border border-yellow-200 rounded-xl p-5"><span class="mono text-[10px] uppercase text-yellow-800 font-semibold">Send</span><h3 class="font-semibold text-sm text-yellow-950 mt-1">Full audit history</h3><p class="text-xs text-yellow-950/75 mt-1">Included on every plan. Auto-deletion stays off by default.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Built For All 4 Roles -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+      <div data-reveal class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <div class="mono text-xs uppercase tracking-widest text-[#71717A]">Built For</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181B]">Every role in export compliance.</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div data-reveal class="tilt-card bg-sky-50/70 border border-sky-200 rounded-2xl p-5 space-y-1.5">
+          <div class="mono text-[10px] uppercase font-semibold text-sky-700">Freelancers</div>
+          <h3 class="font-bold text-base text-sky-950">No more Excel nights</h3>
+          <p class="text-xs text-sky-950/75 leading-relaxed">Upload payouts, match e-FIRAs, and send clean CA links without upgrading plans.</p>
+        </div>
+        <div data-reveal style="--rd:60ms" class="tilt-card bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 space-y-1.5">
+          <div class="mono text-[10px] uppercase font-semibold text-indigo-700">Founders</div>
+          <h3 class="font-bold text-base text-indigo-950">Close months calmly</h3>
+          <p class="text-xs text-indigo-950/75 leading-relaxed">Track LUT validity, Rule 32(2) math, and missing proofs with full audit history.</p>
+        </div>
+        <div data-reveal style="--rd:120ms" class="tilt-card bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-1.5">
+          <div class="mono text-[10px] uppercase font-semibold text-emerald-700">Teams</div>
+          <h3 class="font-bold text-base text-emerald-950">Maker–Checker control</h3>
+          <p class="text-xs text-emerald-950/75 leading-relaxed">Invite team members and separate preparation from final approval.</p>
+        </div>
+        <div data-reveal style="--rd:180ms" class="tilt-card bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-1.5">
+          <div class="mono text-[10px] uppercase font-semibold text-amber-700">Independent CAs &amp; Firms</div>
+          <h3 class="font-bold text-base text-amber-950">Zero WhatsApp chasing</h3>
+          <p class="text-xs text-amber-950/75 leading-relaxed">Use Solo as an independent CA, or scale to multi-client workspaces with scoped staff access.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exact Corrected Pricing Plans (NO core features locked to higher tiers) -->
+    <section id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div data-reveal class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <div class="mono text-xs uppercase tracking-widest text-[#71717A]">Planned Pricing</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181B]">Full accounting power on every plan.</h2>
+        <p class="text-sm text-[#52525B]">Core accounting, OCR, reconciliation, audit history, and CA sharing links are included starting from Solo — never gated to higher tiers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Solo ₹499 + GST -->
+        <div data-reveal style="--rd:0ms" class="tilt-card live-float bg-sky-50/80 border border-sky-300 rounded-2xl p-7 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-lg text-sky-950">Solo</span>
+            <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-sky-600 text-white font-semibold">All core features</span>
+          </div>
+          <div class="text-xs text-sky-900/75 mt-1">Freelancers, founders &amp; independent CAs</div>
+          <div class="mt-5 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-4xl font-extrabold text-sky-950 tabular">₹499</span>
+            <span class="text-xs font-semibold text-sky-800">/ month</span>
+          </div>
+          <p class="mt-2 text-[11px] text-sky-900/70">Plus applicable GST · Planned launch price</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-sky-950/85 flex-1">
+            <li>• All core accounting features</li>
+            <li>• CA sharing links (7/14/30-day)</li>
+            <li>• PDF &amp; OCR review</li>
+            <li>• 4-way export reconciliation</li>
+            <li>• Rule 32(2), LUT &amp; SaaS RCM review</li>
+            <li>• Full audit history</li>
+          </ul>
+          <a href="https://noxtez.com" target="_blank" rel="noopener" class="mt-7 w-full text-center py-2.5 rounded-xl text-sm font-semibold bg-sky-600 text-white hover:bg-sky-700 transition shadow-sm">Visit noxtez.com</a>
+        </div>
+
+        <!-- Growth ₹2,999 + GST -->
+        <div data-reveal style="--rd:90ms" class="tilt-card live-float live-float-d1 bg-[#18181B] text-white border border-[#27272A] rounded-2xl p-7 flex flex-col shadow-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-lg">Growth</span>
+            <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-indigo-500 text-white font-semibold">For teams</span>
+          </div>
+          <div class="text-xs text-zinc-400 mt-1">Export agencies &amp; SaaS teams</div>
+          <div class="mt-5 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-4xl font-extrabold tabular">₹2,999</span>
+            <span class="text-xs font-semibold text-zinc-300">/ month</span>
+          </div>
+          <p class="mt-2 text-[11px] text-zinc-400">Plus applicable GST · Planned launch price</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-zinc-200 flex-1">
+            <li class="font-semibold text-white">• Everything in Solo</li>
+            <li>• Team access &amp; workspace roles</li>
+            <li>• Maker–Checker approvals</li>
+            <li>• Shared preparation &amp; independent review</li>
+          </ul>
+          <a href="https://noxtez.com" target="_blank" rel="noopener" class="mt-7 w-full text-center py-2.5 rounded-xl text-sm font-semibold bg-white text-[#18181B] hover:bg-zinc-100 transition shadow-sm">Visit noxtez.com</a>
+        </div>
+
+        <!-- CA Firm ₹6,999 + GST -->
+        <div data-reveal style="--rd:180ms" class="tilt-card live-float live-float-d2 bg-amber-50/80 border border-amber-300 rounded-2xl p-7 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-lg text-amber-950">CA Firm</span>
+            <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-white font-semibold">Multi-client</span>
+          </div>
+          <div class="text-xs text-amber-900/75 mt-1">CA practices managing multiple clients</div>
+          <div class="mt-5 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-4xl font-extrabold text-amber-950 tabular">₹6,999</span>
+            <span class="text-xs font-semibold text-amber-800">/ month</span>
+          </div>
+          <p class="mt-2 text-[11px] text-amber-900/70">Plus applicable GST · Planned launch price</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-amber-950/85 flex-1">
+            <li class="font-semibold text-amber-950">• Everything in Growth</li>
+            <li>• Multi-client management</li>
+            <li>• Scoped staff access per client entity</li>
+            <li>• Period-level evidence packs across firms</li>
+          </ul>
+          <a href="https://noxtez.com" target="_blank" rel="noopener" class="mt-7 w-full text-center py-2.5 rounded-xl text-sm font-semibold bg-amber-500 text-white hover:bg-amber-600 transition shadow-sm">Visit noxtez.com</a>
+        </div>
+      </div>
+
+      <p data-reveal class="mt-6 text-center text-xs text-[#71717A]">
+        Planned pricing preview. Billing activation and trial offers will launch once implemented, tested, and finalized.
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+      <div data-reveal class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold tracking-tight text-[#18181B]">Common questions</h2>
+      </div>
+      <div data-reveal class="border border-[#E4E4E7] rounded-2xl bg-white divide-y divide-[#E4E4E7] overflow-hidden">
+        <div class="faq-item" data-open="true">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-[#18181B]">
+            <span>Do you ask for bank passwords or move money?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#71717A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#52525B]">Never. Noxtez is strictly non-custodial. You upload exported CSV/PDF files — we never ask for netbanking credentials or touch your funds.</div></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-[#18181B]">
+            <span>Are core accounting features or CA links locked to higher plans?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#71717A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#52525B]">No. Solo (₹499/mo planned) includes all core accounting features, CA sharing links, OCR review, 4-way reconciliation, and full audit history. Growth adds team access &amp; Maker–Checker approvals; CA Firm adds multi-client management &amp; scoped staff access.</div></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-[#18181B]">
+            <span>Are the 16 rails and 12 banks live native integrations?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#71717A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#52525B]">No — they are format catalogues for uploaded statements and payout sheets, not live bank API connections or fully validated native integrations.</div></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-[#18181B]">
+            <span>When a CA share link expires, are my files deleted?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#71717A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#52525B]">No. Expiry (7, 14, or 30 days) or manual revocation only cuts off viewer access. Your workspace files remain completely untouched.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Band -->
+    <section class="bg-[#09090B] text-white">
+      <div data-reveal class="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center space-y-5">
+        <div class="mx-auto w-12 h-12 rounded-xl bg-white text-[#18181B] grid place-items-center shadow-lg">
+          <svg class="w-7 h-7" viewBox="0 0 100 100"><use href="#noxtez-mark"/></svg>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Keep your accounting software.<br class="hidden sm:inline" /> Fix the proof trail before filing.</h2>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">Built for freelancers, founders, teams, independent CAs, and multi-client practices.</p>
+        <div class="pt-2">
+          <a href="https://noxtez.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold bg-white text-[#18181B] hover:bg-zinc-100 transition shadow-lg">
+            Go to noxtez.com
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#09090B] border-t border-white/10 text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded bg-white text-[#18181B] grid place-items-center">
+          <svg class="w-4 h-4" viewBox="0 0 100 100"><use href="#noxtez-mark"/></svg>
+        </span>
+        <span class="text-zinc-300 font-semibold">Noxtez</span>
+        <span>· noxtez.com</span>
+      </div>
+      <div class="text-center sm:text-right">Product preview. Rail &amp; bank listings are catalogues, not live integrations. Pricing &amp; billing activate after testing. Statutory outputs require CA validation.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const $ = (id) => document.getElementById(id);
+
+      // Scroll progress
+      const progressBar = $('scrollProgress');
+      function updateProgress() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0).toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Interactive hero dot constellation
+      const canvas = $('heroCanvas');
+      const heroSec = $('heroSection');
+      if (canvas && !reduceMotion) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, pts = [], mouse = { x: -999, y: -999 };
+        function resizeCanvas() {
+          w = canvas.width = heroSec.clientWidth;
+          h = canvas.height = heroSec.clientHeight;
+          const count = Math.min(48, Math.max(22, Math.floor(w / 28)));
+          pts = Array.from({ length: count }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
+          }));
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        heroSec.addEventListener('pointermove', e => {
+          const r = heroSec.getBoundingClientRect();
+          mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+        });
+        heroSec.addEventListener('pointerleave', () => { mouse.x = -999; mouse.y = -999; });
+        function drawDots() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.26)';
+            ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j];
+              const dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+              if (d2 < 12000) {
+                ctx.strokeStyle = `rgba(79, 70, 229, ${0.075 * (1 - d2 / 12000)})`;
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawDots);
+        }
+        requestAnimationFrame(drawDots);
+      }
+
+      // Parallax depth tokens
+      const depthTokens = document.querySelectorAll('[data-depth]');
+      if (!reduceMotion && depthTokens.length) {
+        heroSec.addEventListener('pointermove', e => {
+          const r = heroSec.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          depthTokens.forEach(tok => {
+            const d = Number(tok.dataset.depth) || 20;
+            tok.style.setProperty('--px', (nx * d).toFixed(1) + 'px');
+            tok.style.setProperty('--py', (ny * d).toFixed(1) + 'px');
+          });
+        });
+      }
+
+      // 3D Stage auto-motion + drag
+      const stage = $('stage3d'), world = $('world3d');
+      let targetX = 11, targetY = -6, curX = 11, curY = -6, pointerActive = false, visible = true, raf = 0;
+      function updateTarget(e) {
+        if (reduceMotion) return;
+        const r = stage.getBoundingClientRect();
+        pointerActive = true;
+        targetY = ((e.clientX - r.left) / r.width - 0.5) * 26;
+        targetX = 12 - ((e.clientY - r.top) / r.height - 0.5) * 17;
+      }
+      stage.addEventListener('pointermove', updateTarget);
+      stage.addEventListener('pointerdown', updateTarget);
+      ['pointerleave', 'pointerup', 'pointercancel'].forEach(evt => stage.addEventListener(evt, () => { pointerActive = false; }));
+      function tick(t) {
+        raf = 0;
+        if (!visible || reduceMotion) return;
+        if (!pointerActive) { targetY = Math.sin(t / 2200) * 10; targetX = 12 + Math.cos(t / 2900) * 4; }
+        curX += (targetX - curX) * 0.065; curY += (targetY - curY) * 0.065;
+        world.style.setProperty('--wx', curX.toFixed(2) + 'deg');
+        world.style.setProperty('--wy', curY.toFixed(2) + 'deg');
+        raf = requestAnimationFrame(tick);
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(stage);
+      }
+      raf = requestAnimationFrame(tick);
+
+      // Case switcher
+      const CASES = [
+        { nodes: [['NX/26-27/004','USD 5,000.00','Matched','ok'],['Stripe','USD 5,000.00','Matched','ok'],['ICICI AD-I','₹4,08,420.00','Matched','ok'],['e-FIRA Linked','FIRA-2026-88412','Matched','ok']], verdict: 'Ready for CA review pack' },
+        { nodes: [['NX/26-27/006','USD 4,000.00','Matched','ok'],['Skydo','USD 4,000.00','Matched','ok'],['ICICI AD-I','₹3,26,600.00','Matched','ok'],['e-FIRA Pending','Not uploaded','Missing','warn']], verdict: 'Upload e-FIRA before closing' },
+        { nodes: [['NX/26-27/009','USD 2,000.00','Part paid','warn'],['Wise','USD 1,450.00','Short -$550','bad'],['HDFC Bank','₹1,20,350.00','Matched','ok'],['e-FIRA Linked','For USD 1,450','Matched','ok']], verdict: 'USD 550.00 still unallocated' }
+      ];
+      let activeCase = 0;
+      const caseBtns = document.querySelectorAll('.case-btn');
+      function renderCase(i) {
+        activeCase = i;
+        CASES[i].nodes.forEach((n, idx) => {
+          $('nt' + idx).textContent = n[0]; $('nv' + idx).textContent = n[1];
+          const pill = $('ns' + idx); pill.textContent = n[2]; pill.setAttribute('data-state', n[3]);
+          $('wire' + idx).setAttribute('data-state', n[3]);
+          $('dot' + idx).setAttribute('data-state', n[3]);
+          const hr = $('hr' + idx); hr.textContent = n[2];
+          hr.style.color = n[3] === 'warn' ? '#FCD34D' : n[3] === 'bad' ? '#FCA5A5' : '#6EE7B7';
+        });
+        $('hubVerdict').textContent = CASES[i].verdict;
+        caseBtns.forEach(b => {
+          const on = Number(b.dataset.case) === i;
+          b.setAttribute('aria-pressed', String(on));
+          b.className = on
+            ? 'case-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#18181B] text-white border border-[#18181B] transition'
+            : 'case-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-[#52525B] border border-[#E4E4E7] hover:text-[#18181B] transition';
+        });
+      }
+      let autoCaseTimer = !reduceMotion ? setInterval(() => { if (visible) renderCase((activeCase + 1) % CASES.length); }, 4200) : 0;
+      caseBtns.forEach(btn => btn.addEventListener('click', () => { clearInterval(autoCaseTimer); renderCase(Number(btn.dataset.case)); }));
+
+      // Scroll reveal
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver(entries => {
+          entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); revObs.unobserve(entry.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('[data-reveal]').forEach(el => revObs.observe(el));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('in'));
+      }
+
+      // Metric counters
+      const statsRow = $('statsRow');
+      if (statsRow && 'IntersectionObserver' in window) {
+        const statObs = new IntersectionObserver(entries => {
+          if (!entries[0].isIntersecting) return;
+          statObs.disconnect();
+          statsRow.querySelectorAll('[data-count]').forEach(el => {
+            const target = Number(el.dataset.count);
+            if (reduceMotion) { el.textContent = String(target); return; }
+            const start = performance.now();
+            function step(now) {
+              const p = Math.min(1, (now - start) / 900);
+              el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }, { threshold: 0.25 });
+        statObs.observe(statsRow);
+      }
+
+      // Mouse 3D tilt
+      if (!reduceMotion) {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('pointermove', e => {
+            if (e.pointerType !== 'mouse') return;
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+            card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+          });
+          card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+        });
+      }
+
+      // Rule 32(2)(b) slab preview
+      const fxSlider = $('fxSlider');
+      function formatINR(num) { return '₹' + Number(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function updateRule32() {
+        const amt = Number(fxSlider.value);
+        $('fxInrVal').textContent = '₹' + amt.toLocaleString('en-IN');
+        const paise = BigInt(amt) * 100n;
+        let t = 0n;
+        if (paise <= 10000000n) { t = paise / 100n; if (t < 25000n) t = 25000n; }
+        else if (paise <= 100000000n) { t = 100000n + ((paise - 10000000n) * 5n) / 1000n; }
+        else { t = 550000n + (paise - 100000000n) / 1000n; if (t > 6000000n) t = 6000000n; }
+        const g = (t * 18n + 50n) / 100n;
+        $('fxTaxableVal').textContent = formatINR(Number(t) / 100);
+        $('fxGstVal').textContent = formatINR(Number(g) / 100);
+      }
+      fxSlider.addEventListener('input', updateRule32);
+      updateRule32();
+
+      // CA Link Expiry & Revoke
+      let linkRevoked = false, linkDays = '7';
+      const statusEl = $('caLinkStatus'), revokeBtn = $('toggleRevoke');
+      function renderLinkState() {
+        if (linkRevoked) {
+          statusEl.setAttribute('data-state', 'bad'); statusEl.textContent = 'Access revoked';
+          revokeBtn.textContent = 'Restore link';
+          revokeBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#18181B] text-white hover:bg-[#27272A] transition';
+        } else {
+          statusEl.setAttribute('data-state', 'ok'); statusEl.textContent = 'Active · ' + linkDays + ' days';
+          revokeBtn.textContent = 'Revoke access';
+          revokeBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 transition';
+        }
+      }
+      revokeBtn.addEventListener('click', () => { linkRevoked = !linkRevoked; renderLinkState(); });
+      document.querySelectorAll('.exp-btn').forEach(btn => btn.addEventListener('click', () => {
+        linkDays = btn.dataset.expiry; linkRevoked = false;
+        document.querySelectorAll('.exp-btn').forEach(b => {
+          b.className = b === btn ? 'exp-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-[#18181B] text-white' : 'exp-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-white border border-[#E4E4E7] text-[#52525B]';
+        });
+        renderLinkState();
+      }));
+
+      // Feature Filter
+      const featFilters = document.querySelectorAll('.feat-filter');
+      featFilters.forEach(btn => btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        featFilters.forEach(b => {
+          const on = b === btn; b.setAttribute('aria-pressed', String(on));
+          b.classList.toggle('ring-2', on); b.classList.toggle('ring-[#18181B]', on);
+        });
+        document.querySelectorAll('#featGrid > li').forEach(li => li.classList.toggle('hidden', cat !== 'all' && li.dataset.cat !== cat));
+      }));
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(t => t.addEventListener('click', () => {
+        const item = t.closest('.faq-item');
+        item.setAttribute('data-open', String(item.getAttribute('data-open') !== 'true'));
+      }));
+    })();
+  </script>
+</body>
+</html>
